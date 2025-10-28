@@ -1,0 +1,83 @@
+# Presidio Test Configuration
+
+# Data Generation Settings
+data_generation:
+  seed: 42  # For reproducible results
+  output_directory: "./output/raw_data"
+  
+  # Number of documents to generate per type
+  document_counts:
+    radiology_reports: 50
+    diagnosis_reports: 30
+    lab_results: 40
+    discharge_summaries: 25
+    clinical_notes: 35
+    pathology_reports: 20
+
+# Presidio Analysis Settings
+presidio:
+  language: "en"
+  
+  # Entity types to detect
+  entity_types:
+    - "PERSON"
+    - "PHONE_NUMBER" 
+    - "EMAIL_ADDRESS"
+    - "US_SSN"
+    - "DATE_TIME"
+    - "LOCATION"
+    - "MEDICAL_LICENSE"
+    - "CREDIT_CARD"
+    - "IBAN_CODE"
+    - "IP_ADDRESS"
+    - "NPI"
+    - "MEDICAL_RECORD_NUMBER"
+    - "INSURANCE_ID"
+    - "ACCESSION_NUMBER"
+  
+  # Anonymization operators
+  anonymization:
+    default_operator: "replace"
+    default_replacement: "[REDACTED]"
+    
+    # Custom operators for specific entity types
+    custom_operators:
+      PERSON: 
+        type: "replace"
+        new_value: "[PERSON]"
+      PHONE_NUMBER:
+        type: "replace" 
+        new_value: "[PHONE]"
+      EMAIL_ADDRESS:
+        type: "replace"
+        new_value: "[EMAIL]"
+      US_SSN:
+        type: "replace"
+        new_value: "[SSN]"
+      DATE_TIME:
+        type: "replace"
+        new_value: "[DATE]"
+
+# Testing Settings
+testing:
+  output_directory: "./output/presidio_results"
+  generate_csv_report: true
+  generate_json_report: true
+  
+  # Minimum confidence threshold for entity detection
+  confidence_threshold: 0.8
+  
+  # Expected entity detection rates (for validation)
+  expected_detection_rates:
+    radiology_reports: 0.9  # 90% of documents should have entities detected
+    diagnosis_reports: 0.95
+    lab_results: 0.85
+    discharge_summaries: 0.95
+    clinical_notes: 0.90
+    pathology_reports: 0.85
+
+# Logging Settings
+logging:
+  level: "INFO"
+  log_file: "./logs/presidio_test.log"
+  enable_console_output: true
